@@ -4,6 +4,37 @@
 
 Nền tảng đa ngôn ngữ giúp tự động hóa biên tập và đăng nội dung lên YouTube, Facebook, Instagram và TikTok.
 
+## Lời nhờ hỗ trợ chân thành
+
+Chào bạn! Cảm ơn bạn rất nhiều vì đã dành thời gian xem xét dự án này. Tôi rất mong muốn hoàn thành dự án, nhưng để đi được đến giai đoạn hiện tại, tôi đã gặp không ít khó khăn. Tôi đã dành nhiều thời gian phát triển, kiểm thử và sửa lỗi hệ thống, tuy nhiên vẫn còn những thao tác mà tôi chưa thể tự động hóa hoàn toàn. Tôi chân thành mong bạn giúp đỡ, đặc biệt vì bạn có kinh nghiệm xây dựng bot và các giải pháp tự động hóa. Tôi không mong bạn phải giải quyết mọi thứ cùng một lúc; bất kỳ lời khuyên, góp ý hay cải tiến nào của bạn cũng đều rất quý giá đối với tôi.
+
+### Mục tiêu tôi muốn đạt được
+
+Tôi muốn chỉ cần tải các tệp gốc lên một lần, sau đó hệ thống tự chuẩn bị và lên lịch đăng nội dung trên tất cả các mạng xã hội. Một lô nội dung thông thường gồm 7–8 video ngắn, ảnh bìa và phụ đề tiếng Tây Ban Nha và tiếng Anh tương ứng, một bài đăng dạng carousel gồm 10 ảnh và một video được tạo từ các ảnh đó. Kịch bản là tùy chọn. Các trợ lý AI cần nghiên cứu, tạo tiêu đề, mô tả, hashtag và thẻ SEO, đồng thời điều chỉnh nội dung phù hợp với từng nền tảng. Sau đó, tôi chỉ muốn chọn ngày đăng, xem lại và phê duyệt cả lô; hệ thống Lịch đăng thông minh sẽ tự xác định giờ đăng và theo dõi quá trình gửi mà không đăng trùng.
+
+### Những phần tôi rất mong bạn hỗ trợ
+
+- Xem xét mã nguồn và chạy các bài kiểm thử từ một bản cài đặt sạch; kiểm tra kết nối với tài khoản AI và bốn mạng xã hội của chính bạn.
+- Kiểm thử toàn bộ quy trình tải tệp, nhận diện nội dung (ưu tiên kịch bản/SRT), tạo nội dung biên tập và đăng bài; đồng thời kiểm tra cả ba ngôn ngữ.
+- YouTube: kiểm tra tiêu đề, mô tả, thẻ SEO, danh sách phát, ảnh bìa khi được hỗ trợ, các khai báo chính xác, phụ đề SRT tiếng Tây Ban Nha/tiếng Anh và lịch đăng. Việc tải video ở chế độ riêng tư đã được xác nhận ở phiên bản trước, nhưng vẫn cần kiểm tra đầy đủ siêu dữ liệu.
+- Facebook: kiểm tra video/Reels, bài đăng nhiều ảnh, thẻ, ảnh bìa và phụ đề khi được hỗ trợ. Instagram: Reels, carousel, mô tả, ảnh bìa và lịch đăng. TikTok: video, carousel, nhạc được phép sử dụng và các tùy chọn đăng bài được hỗ trợ.
+- Thiết kế bot hoặc bộ tích hợp theo mô-đun cho các thao tác lặp lại được phép mà API chính thức chưa hỗ trợ, không vượt qua các giới hạn, quyền hạn hay cơ chế bảo mật.
+- Cải thiện độ ổn định: tránh tình trạng tải vô thời hạn, hiển thị tiến độ, khôi phục khi lỗi mà không tải lên trùng lặp, xác minh kết quả thực tế trên từng nền tảng và kiểm thử quy trình lên lịch hàng loạt hoàn chỉnh.
+
+Tôi mong trước tiên bạn có thể làm quen với hệ thống, rồi chúng ta cùng quyết định những phần cần sửa và tự động hóa. Bạn không cần sử dụng tài khoản hay thông tin xác thực của tôi: mã nguồn được tách riêng khỏi dữ liệu cá nhân, và mọi kiểm thử cần dùng tài khoản của chính bạn đã được cấp quyền. Nếu nền tảng không cho phép một thao tác nào đó, tôi rất mong bạn giải thích giới hạn và đề xuất phương án hợp lệ.
+
+Tôi biết đây là một dự án khá tham vọng. Tôi thực sự trân trọng thời gian, sự kiên nhẫn và kinh nghiệm của bạn. Cảm ơn bạn rất nhiều vì đã giúp tôi tiếp tục hoàn thiện dự án.
+
+## Tài liệu cộng tác đầy đủ
+
+Ngoài đăng bài, bộ não cần phân tích số liệu nội bộ và bên ngoài, so sánh thị trường ngách và outlier, học theo từng dự án và cải thiện tiêu đề, ảnh bìa, hashtag và giờ đăng dựa trên kết quả. Gemini là bộ điều phối ưu tiên; bất kỳ AI khả dụng nào có đủ năng lực đều có thể tiếp tục. Bot thực hiện thao tác được phép, không thay thế nghiên cứu biên tập.
+
+[Hướng dẫn tiếng Tây Ban Nha](docs/collaboration/GUIA_ES.md) · [Word](docs/collaboration/GUIA_ES.docx)
+
+[Hướng dẫn tiếng Anh](docs/collaboration/GUIDE_EN.md) · [Word](docs/collaboration/GUIDE_EN.docx)
+
+[Hướng dẫn tiếng Việt](docs/collaboration/HUONG_DAN_VI.md) · [Word](docs/collaboration/HUONG_DAN_VI.docx)
+
 ## Bắt đầu nhanh (Windows)
 Yêu cầu: Git, Node.js 22 trở lên và PowerShell. Sao chép kho mã nguồn riêng tư này bằng tài khoản của bạn đã được cấp quyền. Mở PowerShell trong thư mục vừa sao chép:
 
