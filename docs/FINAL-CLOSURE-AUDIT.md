@@ -1,0 +1,2 @@
+# Consolidated candidate — NO-GO production
+Reconciles PR 24 and Antigravity PR 20 final brand commit. Original branches unchanged. Brand-scoped read and planning gate; ambiguous accounts blocked until explicit account routing exists. Official account metrics displayed, not DEMO. Avatar redirects denied and response size bounded. Remaining: real native publishing, idempotency ledger, per-post analytics, independent brand history/strategy backend, acceptance in Windows with actual vault and APIs, E2E. No installer ZIP requested.

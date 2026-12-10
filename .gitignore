@@ -1,0 +1,35 @@
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.enc
+*.dpapi
+credentials*.json
+owner-approval*.json
+owner-recovery-code.txt
+secrets/
+# Generated
+node_modules/
+.chrome-smoke-profile/
+dist/
+build/
+coverage/
+visual-check/
+*.log
+# Media and original inputs
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.srt
+uploads/
+media/
+temp/
+tmp/
+private-media/
+.runtime/
+.mr-autopost-run/
+.mr-demo-run/

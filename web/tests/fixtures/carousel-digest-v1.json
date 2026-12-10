@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "formula": "SHA-256( UTF-8(\"mr-autopost:carousel:v1\\n\" + N + \"\\n\" + digests.join(\"\\n\")) ), digests = SHA-256 hex minúsculas por imagen, en orden 001..N, sin salto final ni nombres",
+  "imageDigests": [
+    "9d317f6d7074d2f3478883c4e53b6f10912a6f19e9eb470ace785e3e193f46d1",
+    "73c3d3626ab504c307b82642d2eba2c1a6526ad7a70d84cce27e94401edef9e6",
+    "977e6874d1f63d4f62c3d949ff30ca4eb6a45a729925870d416118762dc3b2c1",
+    "a79b8f52bd192e900a822852cd219bd927e84c60071283ed490a7f3d5cca335d",
+    "1878f7c07cbb8766d1c81227bc8ec4114dc9ac94289699a7e2907b49ad86e57a",
+    "d171dcfd44c4fc7d1394181d27e252bcfc416fa12325397790033e72a93f0cd9",
+    "32a67cbd987f4fdab78bd6d0fc4c1fa35bb1f109850a7489b92e596418248d0a",
+    "eb4965d33e2be63c2062f51173a79da873afd6ebeb5855fc3f3a11ddd4b6ba19",
+    "fd6cb81c220653a3d05c7520fe3d46452245a7dd20600e1ec79eca057a14e2c3",
+    "ff64ac0eb52d0a534332129fcafbe854d79186237542bf47003de1bc17400343"
+  ],
+  "expected": "3378052c9384c1ecaab4159ca5f08ff9c118535dacf8ecb98febf0189b4fb907"
+}

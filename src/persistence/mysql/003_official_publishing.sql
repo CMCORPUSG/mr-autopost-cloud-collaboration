@@ -1,0 +1,53 @@
+-- Only approved copy, digests, destinations and official evidence. No media, scripts or SRT.
+-- Apply after 001_foundation.sql. Brand identifiers are the existing brand manager's strings.
+CREATE TABLE IF NOT EXISTS official_publications (
+  id CHAR(36) PRIMARY KEY,
+  batch_id CHAR(36) NOT NULL,
+  brand_id VARCHAR(80) NOT NULL,
+  storage_channel_id VARCHAR(80) NOT NULL,
+  platform VARCHAR(24) NOT NULL,
+  format VARCHAR(24) NOT NULL,
+  remote_account_id VARCHAR(255) NOT NULL,
+  idempotency_key CHAR(64) NOT NULL,
+  grant_ref CHAR(64) NULL,
+  verified_transfer_digest CHAR(64) NULL,
+  content_digest CHAR(64) NOT NULL,
+  media_bytes BIGINT UNSIGNED NOT NULL,
+  mime_type VARCHAR(80) NOT NULL,
+  publish_visibility VARCHAR(16) NOT NULL,
+  audience_made_for_kids BOOLEAN NOT NULL,
+  contains_synthetic_media BOOLEAN NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  scheduled_for DATETIME(3) NOT NULL,
+  state VARCHAR(40) NOT NULL,
+  remote_id VARCHAR(255) NULL,
+  caption_es_id VARCHAR(255) NULL,
+  caption_en_id VARCHAR(255) NULL,
+  last_error_code VARCHAR(64) NULL,
+  lease_token CHAR(36) NULL,
+  lease_expires_at DATETIME(3) NULL,
+  next_check_at DATETIME(3) NULL,
+  created_at DATETIME(3) NOT NULL,
+  updated_at DATETIME(3) NOT NULL,
+  UNIQUE KEY official_publications_key (idempotency_key),
+  UNIQUE KEY official_original_per_account (platform, remote_account_id, content_digest),
+  UNIQUE KEY official_publications_lease (lease_token),
+  INDEX official_publications_brand (brand_id, state, scheduled_for),
+  INDEX official_publications_due (state, next_check_at),
+  INDEX official_publications_remote (platform, remote_account_id, remote_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS official_publication_events (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  publication_id CHAR(36) NOT NULL,
+  previous_state VARCHAR(40) NOT NULL,
+  next_state VARCHAR(40) NOT NULL,
+  evidence_source VARCHAR(32) NOT NULL,
+  remote_status VARCHAR(40) NULL,
+  remote_id VARCHAR(255) NULL,
+  error_code VARCHAR(64) NULL,
+  observed_at DATETIME(3) NOT NULL,
+  FOREIGN KEY (publication_id) REFERENCES official_publications(id),
+  INDEX official_publication_events_item (publication_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

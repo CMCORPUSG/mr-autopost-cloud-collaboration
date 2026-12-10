@@ -1,0 +1,66 @@
+name: Integration MySQL
+on:
+  pull_request:
+    branches: [main, integration/staging, integration/closure-candidate, feature/final-consolidation]
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [mysql, mariadb]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      mysql:
+        image: ${{ matrix.database == 'mysql' && 'mysql:8.0' || 'mariadb:10.11' }}
+        env:
+          MYSQL_ROOT_PASSWORD: testpass
+          MYSQL_DATABASE: autopost_test
+          MARIADB_ROOT_PASSWORD: testpass
+          MARIADB_DATABASE: autopost_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -ptestpass || mariadb-admin ping -h localhost -ptestpass"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Pruebas completas (núcleo, contratos, UI y extremo a extremo)
+        shell: bash   # con pipefail: si npm test falla, el paso falla aunque se registre en test.log
+        run: npm test -- --test-reporter=spec 2>&1 | tee test.log
+        env:
+          MYSQL_TEST_URL: mysql://root:testpass@127.0.0.1:3306/autopost_test
+          REQUIRE_CODEX_CORE: '1'
+      - name: Sin omisiones
+        run: grep -E "^ℹ skipped 0$" test.log
+      - name: Visual responsive smoke (Chrome preinstalled, no additional dependencies)
+        run: node scripts/visual-smoke.mjs
+      - name: E2E de navegador del flujo editorial (proveedores simulados, sin red real)
+        run: node scripts/editorial-e2e.mjs
+      - name: Official publishing browser streaming E2E (fake provider only)
+        run: node scripts/official-publishing-browser.mjs
+      - name: Screenshots of simulation dashboard
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-simulation-screenshots-${{ matrix.database }}
+          path: visual-check/*.png
+          retention-days: 3
+      - name: Build source-only simulation candidate and SHA256
+        if: success() && github.head_ref != 'integration/closure-candidate' && github.base_ref != 'integration/closure-candidate' && github.head_ref != 'feature/codex-production-publishing'
+        run: python3 scripts/build-simulation-candidate.py
+      - name: Upload simulation candidate (not a production release)
+        if: success() && github.head_ref != 'integration/closure-candidate' && github.base_ref != 'integration/closure-candidate' && github.head_ref != 'feature/codex-production-publishing'
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-simulation-candidate-${{ matrix.database }}
+          path: candidate/*
+          retention-days: 3

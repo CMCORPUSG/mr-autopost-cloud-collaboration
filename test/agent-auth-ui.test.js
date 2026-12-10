@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { agentAuthUrl,extractAgentAuthUrl } from '../web/src/agent-auth-links.js';
+import { renderLocalAgentsSection } from '../web/src/local-agents-panel.js';
+test('agent authorization restricts HTTPS to provider hosts and preserves complete long links',()=>{
+ const url='https://accounts.google.com/o/oauth2/auth?state='+ 'x'.repeat(1000);
+ assert.equal(agentAuthUrl('gemini',url),url);
+ assert.equal(extractAgentAuthUrl('gemini','Open the following link: '+url),url);
+ assert.equal(agentAuthUrl('gemini','https://accounts.google.com.evil.example/'),null);
+ assert.equal(agentAuthUrl('muse','https://evil.example/?x=meta.ai'),null);
+ assert.equal(agentAuthUrl('muse','http://dev.meta.ai/'),null);
+ assert.equal(agentAuthUrl('muse','https://dev.meta.ai/auth'), 'https://dev.meta.ai/auth');
+});
+test('installed disconnected Gemini and Muse remain connectable, pending authorization exposes safe link and cancel',()=>{
+ const agents={gemini:{installed:true,status:'OFF'},muse:{installed:true,status:'OFF'}};
+ let html=renderLocalAgentsSection({localAgentsState:{agents},officialMode:true,busy:true});
+ assert.match(html,/data-action="local-agent-login:gemini"(?![^>]*disabled)[^>]*>/);
+ assert.match(html,/data-action="local-agent-login:muse"(?![^>]*disabled)[^>]*>/);
+ assert.match(html,/<title>Muse<\/title>/);
+ assert.match(html,/Muse AI Web/);
+ assert.match(html,/Conectar cuenta/);
+ assert.match(html,/Verificar ahora/);
+ assert.match(html,/Reemplazar/);
+ agents.gemini.login={status:'pending',authUrl:'https://accounts.google.com/o/oauth2/auth?state=test'};
+ html=renderLocalAgentsSection({localAgentsState:{agents},officialMode:true});
+ assert.match(html,/href="https:\/\/accounts.google.com\/o\/oauth2\/auth\?state=test"/);
+ assert.match(html,/data-action="local-agent-cancel-login:gemini"/);
+ agents.gemini.login.authUrl='https://accounts.google.com.evil.example/';
+ html=renderLocalAgentsSection({localAgentsState:{agents},officialMode:true});
+ assert.doesNotMatch(html,/href="https:\/\/accounts.google.com.evil.example/);
+});

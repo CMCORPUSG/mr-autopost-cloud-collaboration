@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' blob:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>MR AUTOPOST CLOUD</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="connections-panel.css">
+</head>
+<body>
+<a class="skip" id="skipLink" href="#main">Saltar al contenido</a>
+<div class="shell">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+    <a class="brand" id="brandHomeLink" href="#dashboard" aria-label="MR AUTOPOST CLOUD, inicio"><img class="logo-dark" src="assets/logo-horizontal-dark.svg" alt="MR AUTOPOST CLOUD"><img class="logo-light" src="assets/logo-horizontal-light.svg" alt="MR AUTOPOST CLOUD"><img class="logo-compact" src="assets/isotipo.svg" alt="MR AUTOPOST CLOUD"></a>
+    <div class="chan-picker" id="channelPicker">
+      <button type="button" class="chan-button" id="channelButton" aria-haspopup="listbox" aria-expanded="false" aria-controls="channelMenu">
+        <span class="chan-avatar" id="channelAvatar" aria-hidden="true">MR</span>
+        <span class="chan-text"><strong id="channelName">Todos los canales</strong><small id="channelMeta">Vista general</small></span>
+        <span class="chan-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="chan-menu" id="channelMenu" role="listbox" aria-label="Seleccionar canal" hidden>
+        <label class="chan-search"><span class="sr" id="channelSearchLabel">Buscar canal</span><input type="search" id="channelSearch" placeholder="Buscar canal" autocomplete="off"></label>
+        <div class="chan-options" id="channelOptions"></div>
+        <div class="chan-menu-footer" id="channelMenuFooter"></div>
+      </div>
+    </div>
+    <span class="sim" title="API de demostración; sin credenciales reales ni publicación">MODO SIMULACIÓN</span>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Idioma de la interfaz">
+      <button type="button" data-lang-choice="es" aria-pressed="true" title="Español">ES</button>
+      <button type="button" data-lang-choice="en" aria-pressed="false" title="English">EN</button>
+      <button type="button" data-lang-choice="vi" aria-pressed="false" title="Tiếng Việt">VI</button>
+    </div>
+    <div class="theme-switch" id="themeSwitch" role="group" aria-label="Apariencia">
+      <button type="button" data-theme-choice="light" aria-pressed="false"><span aria-hidden="true">☀</span> <span data-i18n-theme="light">Día</span></button>
+      <button type="button" data-theme-choice="dark" aria-pressed="true"><span aria-hidden="true">☾</span> <span data-i18n-theme="dark">Noche</span></button>
+      <button type="button" data-theme-choice="auto" aria-pressed="false"><span aria-hidden="true">▣</span> <span data-i18n-theme="auto">Automático</span></button>
+    </div>
+  </header>
+  <nav class="nav" id="nav" aria-label="Principal"></nav>
+  <main id="main" tabindex="-1">
+    <div class="skeleton" aria-label="Cargando MR AUTOPOST CLOUD">
+      <div class="skeleton__hero"></div>
+      <div class="skeleton__row"><span></span><span></span><span></span><span></span></div>
+      <div class="skeleton__row skeleton__row--wide"><span></span><span></span></div>
+    </div>
+  </main>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

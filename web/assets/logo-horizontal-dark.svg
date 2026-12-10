@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" role="img" aria-label="MR AUTOPOST CLOUD">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
+  <rect x="4" y="8" width="56" height="56" rx="16" fill="url(#g)"/>
+  <path d="M20 44a9 9 0 1 1 2.2-17.7A12 12 0 0 1 45 30a8 8 0 0 1-2 14H20z" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M29 31l11 6-11 6z" fill="#0B1020"/>
+  <text x="72" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" fill="#F4F6FF" letter-spacing="1">MR AUTOPOST</text>
+  <text x="72" y="56" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#22D3EE" letter-spacing="6">CLOUD</text>
+</svg>

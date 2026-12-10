@@ -1,0 +1,10 @@
+{
+  "name": "mr-autopost-web-prototype",
+  "private": true,
+  "type": "module",
+  "description": "Interfaz web de MR AUTOPOST CLOUD (JavaScript ESM sin dependencias). Se sirve con `npm run serve:simulation` desde la raíz.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "docs": "node scripts/gen-matrix.mjs"
+  }
+}
